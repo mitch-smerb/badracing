@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Library | BAD RACING</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        .library-header {
+            background: linear-gradient(135deg, var(--f1-black) 0%, #1a0000 100%);
+            padding: 80px 40px 60px;
+            text-align: center;
+        }
+        .photo-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .action-btn {
+            background: var(--f1-red);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .action-btn:hover {
+            background: var(--gold);
+            transform: translateY(-2px);
+        }
+        .action-btn.secondary {
+            background: var(--f1-grey);
+        }
+        .library-photo {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .library-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .library-photo:hover img {
+            transform: scale(1.05);
+        }
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 15px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .library-photo:hover .photo-overlay {
+            opacity: 1;
+        }
+        .download-icon {
+            color: var(--gold);
+            font-size: 24px;
+        }
+        #uploadSection {
+            background: var(--f1-black);
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 600px;
+            border: 2px dashed var(--f1-grey);
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+        #uploadSection.active {
+            display: block;
+        }
+        .upload-area {
+            padding: 60px;
+            background: var(--f1-grey);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .upload-area:hover {
+            background: rgba(225, 6, 0, 0.1);
+            border-color: var(--f1-red);
+        }
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: var(--f1-red);
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        .back-link:hover {
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+    <section class="library-header">
+        <div class="container">
+            <a href="main.html" class="back-link">← BACK TO SITE</a>
+            <h1 style="font-size: clamp(48px, 8vw, 72px); font-weight: 900; margin: 20px 0; color: var(--f1-red);">PHOTO LIBRARY</h1>
+            <p style="font-size: 18px; color: var(--f1-light-grey); margin-bottom: 20px;">Austin GP Photos Only | Application photos stored separately</p>
+            <div class="photo-actions">
+                <button class="action-btn" onclick="downloadAll()">📥 DOWNLOAD ALL PHOTOS</button>
+                <button class="action-btn secondary" onclick="toggleUpload()">📤 ADD NEW PHOTOS</button>
+                <button class="action-btn secondary" onclick="selectForGallery()">🎨 SELECT FOR GALLERY</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="uploadSection">
+        <div class="container">
+            <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 20px; color: var(--f1-white);">UPLOAD NEW PHOTOS</h3>
+            <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                <div style="font-size: 48px; margin-bottom: 15px;">📸</div>
+                <p style="color: var(--f1-white); font-weight: 600; margin-bottom: 10px;">Click to select photos or drag & drop</p>
+                <p style="color: var(--f1-light-grey); font-size: 14px;">Supports JPG, PNG, HEIC</p>
+            </div>
+            <input type="file" id="fileInput" multiple accept="image/*" style="display: none;" onchange="handleFiles(this.files)">
+            <div id="uploadStatus" style="margin-top: 20px; color: var(--gold);"></div>
+        </div>
+    </section>
+
+    <section class="gallery" style="padding-top: 60px;">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-number">📷</span>
+                AUSTIN F1 PHOTOS (13)
+            </h2>
+
+            <div class="gallery-grid" style="grid-template-columns: repeat(4, 1fr); gap: 15px;">
+                <div class="library-photo">
+                    <img src="photos/austin/73252C0D-F2ED-47E6-8352-46C0B635D52A_1_105_c.jpeg" alt="BAD at COTA">
+                    <div class="photo-overlay">
+                        <a href="photos/austin/73252C0D-F2ED-47E6-8352-46C0B635D52A_1_105_c.jpeg" download class="download-icon">⬇️</a>
+                    </div>
+                </div>
+                <div class="library-photo">
+                    <img src="photos/austin/7899354E-1CE7-4AFB-89B9-F82D8705EF86_1_105_c.jpeg" alt="Bowen Ferrari">
+                    <div class="photo-overlay">
+                        <a href="photos/austin/7899354E-1CE7-4AFB-89B9-F82D8705EF86_1_105_c.jpeg" download class="download-icon">⬇️</a>
+                    </div>
+                </div>
+                <div class="library-photo">
+                    <img src="photos/austin/75CA3733-FDB9-4FBE-8CF5-3F0D2D82DAAC_1_105_c.jpeg" alt="BAD on Pirelli">
+                    <div class="photo-overlay">
+                        <a href="photos/austin/75CA3733-FDB9-4FBE-8CF5-3F0D2D82DAAC_1_105_c.jpeg" download class="download-icon">⬇️</a>
+                    </div>
+                </div>
+                <div class="library-photo">
+                    <img src="photos/austin/381EAB3C-C0AB-423C-9686-04AC6D70E266_1_105_c.jpeg" alt="Selfie at COTA">
+                    <div class="photo-overlay">
+                        <a href="photos/austin/381EAB3C-C0AB-423C-9686-04AC6D70E266_1_105_c.jpeg" download class="download-icon">⬇️</a>
+                    </div>
+                </div>
+                <div class="library-photo">
+                    <img src="photos/austin/55A5668C-B5A2-40F9-AAFA-2CAAB14E638C_1_106_c.jpeg" alt="COTA atmosphere">
+                    <div class="photo-overlay">
+                        <a href="photos/austin/55A5668C-B5A2-40F9-AAFA-2CAAB14E638C_1_106_c.jpeg" download class="download-icon">⬇️</a>
+                    </div>
+                </div>
+                <div class="library-photo">
+                    <img src="photos/austin/95580AEE-A156-4DAC-A832-0A9404B09903_1_105_c.jpeg" alt="COTA tower">
+                    <div class="photo-overlay">
+                        <a href="photos/austin/95580AEE-A156-4DAC-A832-0A9404B09903_1_105_c.jpeg" download class="download-icon">⬇️</a>
+                    </div>
+                </div>
+                <div class="library-photo">
+                    <img src="photos/austin/296E0379-40DD-4709-AEAC-59059A65043F_1_105_c.jpeg" alt="Austin GP 2024">
+                    <div class="photo-overlay">
+                        <a href="photos/austin/296E0379-40DD-4709-AEAC-59059A65043F_1_105_c.jpeg" download class="download-icon">⬇️</a>
+                    </div>
+                </div>
+                <div class="library-photo">
+                    <img src="photos/austin/391929A0-DF48-4C43-A129-25A2D45092AF_4_5005_c.jpeg" alt="Austin GP 2024">
+                    <div class="photo-overlay">
+                        <a href="photos/austin/391929A0-DF48-4C43-A129-25A2D45092AF_4_5005_c.jpeg" download class="download-icon">⬇️</a>
+                    </div>
+                </div>
+                <div class="library-photo">
+                    <img src="photos/austin/63F58960-A1C5-4848-B687-11DEFA5E6C69_4_5005_c.jpeg" alt="Austin GP 2024">
+                    <div class="photo-overlay">
+                        <a href="photos/austin/63F58960-A1C5-4848-B687-11DEFA5E6C69_4_5005_c.jpeg" download class="download-icon">⬇️</a>
+                    </div>
+                </div>
+                <div class="library-photo">
+                    <img src="photos/austin/85EAC412-3EF9-4FD3-AE09-D977CA20332A_4_5005_c.jpeg" alt="Austin GP 2024">
+                    <div class="photo-overlay">
+                        <a href="photos/austin/85EAC412-3EF9-4FD3-AE09-D977CA20332A_4_5005_c.jpeg" download class="download-icon">⬇️</a>
+                    </div>
+                </div>
+                <div class="library-photo">
+                    <img src="photos/austin/AF290670-5A9F-4EC9-9D10-593CBEF75799_1_105_c.jpeg" alt="Austin GP 2024">
+                    <div class="photo-overlay">
+                        <a href="photos/austin/AF290670-5A9F-4EC9-9D10-593CBEF75799_1_105_c.jpeg" download class="download-icon">⬇️</a>
+                    </div>
+                </div>
+                <div class="library-photo">
+                    <img src="photos/austin/C852CB2D-E535-44F1-8286-A6A2DF8194EE_1_105_c.jpeg" alt="Austin GP 2024">
+                    <div class="photo-overlay">
+                        <a href="photos/austin/C852CB2D-E535-44F1-8286-A6A2DF8194EE_1_105_c.jpeg" download class="download-icon">⬇️</a>
+                    </div>
+                </div>
+                <div class="library-photo">
+                    <img src="photos/austin/F6775D35-EE0C-4BCB-B72A-B0DFC2BB1ED1_4_5005_c.jpeg" alt="Austin GP 2024">
+                    <div class="photo-overlay">
+                        <a href="photos/austin/F6775D35-EE0C-4BCB-B72A-B0DFC2BB1ED1_4_5005_c.jpeg" download class="download-icon">⬇️</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">BAD RACING PHOTO LIBRARY</div>
+                <div class="footer-text">Download, manage, and curate your Austin GP memories</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleUpload() {
+            const section = document.getElementById('uploadSection');
+            section.classList.toggle('active');
+        }
+
+        function downloadAll() {
+            alert('📥 To download all photos:\n\n1. Right-click on any photo below\n2. Select "Save Image As..."\n3. Repeat for desired photos\n\nOR: Open Developer Tools (F12) → Console → Run:\n\nfor(let img of document.querySelectorAll(".library-photo img")) {\n  let a = document.createElement("a");\n  a.href = img.src;\n  a.download = img.src.split("/").pop();\n  a.click();\n}');
+        }
+
+        function selectForGallery() {
+            alert('🎨 Gallery Selection:\n\nTo add photos to the main gallery:\n1. Edit main.html\n2. Find the "gallery-grid" section\n3. Add more <div class="gallery-item"> entries\n4. Copy the photo filename from this library\n\nExample:\n<div class="gallery-item lightbox-trigger">\n  <img src="photos/austin/YOUR-PHOTO.jpeg" alt="Description" loading="lazy">\n</div>');
+        }
+
+        function handleFiles(files) {
+            const status = document.getElementById('uploadStatus');
+            status.innerHTML = `📸 ${files.length} photo(s) selected!<br><br>` +
+                '<strong style="color: var(--f1-red);">Photo Storage:</strong><br>' +
+                '1. <strong>Austin F1 photos</strong> → "photos/austin" folder (appears in this library)<br>' +
+                '2. <strong>Hot Takes/Editorial photos</strong> → "photos" folder (for use in content)<br>' +
+                '3. Refresh this page to see Austin photos in the library<br>' +
+                '4. Only Austin photos appear here - application photos stored separately';
+        }
+
+        // Drag and drop functionality
+        const uploadArea = document.querySelector('.upload-area');
+        if (uploadArea) {
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, () => {
+                    uploadArea.style.background = 'rgba(225, 6, 0, 0.2)';
+                });
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, () => {
+                    uploadArea.style.background = '';
+                });
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleFiles(files);
+            });
+        }
+    </script>
+</body>
+</html>

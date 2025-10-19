@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVIS: Lightning Strikes Twice?</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        .ad-container {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0;
+            background: linear-gradient(135deg, #D40000 0%, #8B0000 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .ad-content {
+            padding: 80px 60px;
+            position: relative;
+            z-index: 2;
+        }
+        .ad-background {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);
+        }
+        .logo {
+            font-size: 72px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 30px;
+            letter-spacing: 10px;
+        }
+        .ad-headline {
+            font-size: 64px;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .ad-subheadline {
+            font-size: 32px;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .story-box {
+            background: rgba(0,0,0,0.6);
+            padding: 40px;
+            margin: 40px 0;
+            border-left: 6px solid var(--gold);
+        }
+        .story-title {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        .story-text {
+            font-size: 20px;
+            color: white;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .highlight-stat {
+            background: var(--gold);
+            color: var(--f1-black);
+            font-size: 48px;
+            font-weight: 900;
+            padding: 30px;
+            text-align: center;
+            margin: 40px 0;
+            letter-spacing: -1px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .cta-section {
+            background: white;
+            padding: 50px;
+            margin-top: 60px;
+            text-align: center;
+        }
+        .cta-headline {
+            font-size: 36px;
+            font-weight: 900;
+            color: #D40000;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        .cta-text {
+            font-size: 20px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #D40000;
+            color: white;
+            padding: 20px 60px;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            background: var(--gold);
+            color: #000;
+            transform: scale(1.05);
+        }
+        .disclaimer {
+            font-size: 12px;
+            color: #666;
+            margin-top: 30px;
+            line-height: 1.4;
+        }
+        .back-link {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--f1-black);
+            color: var(--f1-white);
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            background: var(--gold);
+            color: var(--f1-black);
+        }
+    </style>
+</head>
+<body style="background: #000;">
+    <div class="ad-container">
+        <div class="ad-background"></div>
+
+        <div class="ad-content">
+            <div class="logo">AVIS</div>
+
+            <h1 class="ad-headline">WILL LIGHTNING STRIKE TWICE?</h1>
+
+            <div class="ad-subheadline">
+                Last year, BAD Racing booked a Toyota Corolla.<br>
+                They drove away in a Mustang Convertible.
+            </div>
+
+            <div class="story-box">
+                <div class="story-title">AUSTIN 2024: THE LEGEND BEGINS</div>
+                <div class="story-text">
+                    It's become part of BAD Racing folklore. Mitch and Bowen Jacobs walked into Avis Austin expecting the sensible intermediate sedan they'd reserved. What they got instead was an upgrade that changed everything: a Ford Mustang Convertible, top down, ready to tear through Texas Hill Country like Oscar Piastri through the Esses.
+                </div>
+                <div class="story-text">
+                    That weekend, the Mustang wasn't just transportation—it was part of the adventure. Racing to the circuit with the wind in their hair. Cruising Sixth Street after qualifying. Finding BBQ joints with the confidence that only comes from driving something with genuine American muscle.
+                </div>
+                <div class="story-text">
+                    It wasn't the car they expected. It was the car they deserved.
+                </div>
+            </div>
+
+            <div class="highlight-stat">
+                2024: INTERMEDIATE SEDAN ➜ MUSTANG CONVERTIBLE
+            </div>
+
+            <div class="story-box">
+                <div class="story-title">AUSTIN 2025: THE SEQUEL</div>
+                <div class="story-text">
+                    Now, one year later, BAD Racing returns to Austin. Same duo. Same circuit. Same Avis counter. But this time, there's a question hanging in the air like the Texas heat:
+                </div>
+                <div class="story-text" style="font-size: 32px; color: var(--gold); font-weight: 900; text-align: center; margin: 40px 0;">
+                    Will lightning strike twice?
+                </div>
+                <div class="story-text">
+                    Logic says no. Upgrades like that don't happen every time. You can't count on being handed the keys to American automotive legend just because you showed up with a reservation.
+                </div>
+                <div class="story-text">
+                    But then again... Last year's upgrade wasn't luck. It was Avis recognizing that some customers don't just rent cars—they create memories. That BAD Racing wasn't just picking up a vehicle—they were embarking on an adventure that deserved an upgrade.
+                </div>
+            </div>
+
+            <div class="highlight-stat">
+                BOOKED: TOYOTA COROLLA<br>
+                <span style="font-size: 32px;">HOPING FOR: ???</span>
+            </div>
+
+            <div class="story-box">
+                <div class="story-title">THE AVIS PROMISE</div>
+                <div class="story-text">
+                    We can't promise you'll drive away in a Mustang. We can't guarantee lightning will strike twice. What we <em>can</em> promise is that when Avis sees customers who treat rental cars like adventures—who appreciate performance, value experiences over transactions, and understand that sometimes the journey matters as much as the destination—we do everything in our power to make their trip unforgettable.
+                </div>
+                <div class="story-text">
+                    Maybe it'll be another Mustang. Maybe it'll be something else entirely. Or maybe it'll be that Toyota Corolla they originally reserved—reliable, efficient, and perfect for the job.
+                </div>
+                <div class="story-text" style="font-size: 28px; color: var(--gold); font-weight: 900;">
+                    But you'll never know unless you try.
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <div class="cta-headline">AUSTIN GP 2025 SPECIAL</div>
+            <div class="cta-text">
+                Book your F1 weekend rental with Avis. We can't promise a Mustang.<br>
+                But we can promise we'll do everything possible to make your race weekend unforgettable.
+            </div>
+            <a href="#" class="cta-button">BOOK NOW</a>
+            <div class="disclaimer">
+                *Vehicle upgrades subject to availability and cannot be guaranteed. But where's the fun in guarantees? The best stories start with "We showed up and they gave us..." Confirmation #42581330US1 already on file for BAD Racing. Let's see what happens.
+            </div>
+            <div class="disclaimer" style="margin-top: 20px; font-style: italic;">
+                Avis. We try harder. Sometimes that means upgrading loyal customers to cars that match their energy.
+            </div>
+
+            <a href="main.html" class="back-link">← BACK TO BAD RACING HQ</a>
+        </div>
+    </div>
+</body>
+</html>
